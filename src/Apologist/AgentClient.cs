@@ -27,7 +27,7 @@ public partial class AgentClient : IAgentClient
                 { "X-Fern-Language", "C#" },
                 { "X-Fern-SDK-Name", "apologist" },
                 { "X-Fern-SDK-Version", Version.Current },
-                { "User-Agent", "apologist/1.1.3" },
+                { "User-Agent", "apologist/1.1.4" },
             }
         );
         foreach (var header in platformHeaders)
@@ -68,7 +68,7 @@ public partial class AgentClient : IAgentClient
 
     public IBenchmarksClient Benchmarks { get; }
 
-    public IAgentOperationsClient Agent { get; }
+    public IAgentClient Agent { get; }
 
     public IConversationsClient Conversations { get; }
 

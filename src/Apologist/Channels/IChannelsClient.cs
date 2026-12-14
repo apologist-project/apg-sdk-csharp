@@ -21,6 +21,24 @@ public partial interface IChannelsClient
     );
 
     /// <summary>
+    /// Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+    /// </summary>
+    WithRawResponseTask<GetManychatChannelStatusResponse> GetManychatChannelStatusAsync(
+        GetManychatChannelStatusRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+    /// </summary>
+    WithRawResponseTask ReceiveManychatWebhookAsync(
+        ManychatWebhookPayload request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns the status of the Discord channel. Used as a lightweight health/verification endpoint.
     /// </summary>
     WithRawResponseTask<GetDiscordChannelStatusResponse> GetDiscordChannelStatusAsync(

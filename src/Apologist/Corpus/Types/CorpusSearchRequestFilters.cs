@@ -1,6 +1,7 @@
 using Apologist.Core;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
+using OneOf;
 
 namespace Apologist;
 
@@ -20,8 +21,11 @@ public record CorpusSearchRequestFilters : IJsonOnDeserialized
     [JsonPropertyName("types")]
     public IEnumerable<string>? Types { get; set; }
 
+    /// <summary>
+    /// Language codes or language ids. A numeric string is a code.
+    /// </summary>
     [JsonPropertyName("languages")]
-    public IEnumerable<string>? Languages { get; set; }
+    public IEnumerable<OneOf<string, int>>? Languages { get; set; }
 
     [JsonPropertyName("collection_ids")]
     public IEnumerable<int>? CollectionIds { get; set; }

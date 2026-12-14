@@ -104,13 +104,13 @@ public class ReceiveChatwootWebhookTest : BaseMockServerTest
               "id": 42,
               "status": "open",
               "account": {
-                "id": 7
-              },
-              "meta": {
-                "assignee_type": "User",
-                "sender": {
-                  "id": 55,
-                  "name": "Pat"
+                "id": 7,
+                "meta": {
+                  "assignee_type": "User",
+                  "sender": {
+                    "id": 55,
+                    "name": "Pat"
+                  }
                 }
               }
             }
@@ -143,11 +143,24 @@ public class ReceiveChatwootWebhookTest : BaseMockServerTest
                     Event = "conversation_opened",
                     Id = 42,
                     Status = "open",
-                    Account = new ChatwootWebhookPayloadAccount { Id = 7 },
-                    Meta = new ChatwootConversationMeta
+                    Account = new ChatwootWebhookPayloadAccount
                     {
-                        AssigneeType = "User",
-                        Sender = new ChatwootConversationMetaSender { Id = 55, Name = "Pat" },
+                        Id = 7,
+                        AdditionalProperties = new AdditionalProperties
+                        {
+                            ["meta"] = new Dictionary<object, object?>()
+                            {
+                                { "assignee_type", "User" },
+                                {
+                                    "sender",
+                                    new Dictionary<object, object?>()
+                                    {
+                                        { "id", 55 },
+                                        { "name", "Pat" },
+                                    }
+                                },
+                            },
+                        },
                     },
                 }
             )

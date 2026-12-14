@@ -1,6 +1,6 @@
 namespace Apologist;
 
-public partial interface IAgentOperationsClient
+public partial interface IAgentClient
 {
     /// <summary>
     /// Pauses the agent globally and fans out pause transition messages to open conversations. Requires an API key.
