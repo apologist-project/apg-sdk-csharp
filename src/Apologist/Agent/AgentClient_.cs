@@ -3,7 +3,7 @@ using global::System.Text.Json;
 
 namespace Apologist;
 
-public partial class AgentClient_ : IAgentClient
+public partial class AgentClient_ : IAgentOperationsClient
 {
     private readonly RawClient _client;
 

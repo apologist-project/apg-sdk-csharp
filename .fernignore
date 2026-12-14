@@ -1,6 +1,10 @@
 # Custom project metadata (version, license, etc.)
 src/Apologist/Apologist.Custom.props
 
+# Re-splits the Agent sub-client interface after regeneration.
+# Fern names that interface IAgentClient, which merges with the root client.
+scripts/disambiguate-agent-client.py
+
 # Publish workflow (Trusted Publishing / OIDC)
 .github/workflows/ci.yml
 
