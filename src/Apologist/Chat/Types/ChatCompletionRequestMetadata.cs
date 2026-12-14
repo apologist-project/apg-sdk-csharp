@@ -1,6 +1,7 @@
 using Apologist.Core;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
+using OneOf;
 
 namespace Apologist;
 
@@ -18,10 +19,10 @@ public record ChatCompletionRequestMetadata : IJsonOnDeserialized
     public string? Conversation { get; set; }
 
     /// <summary>
-    /// ISO language code for this turn, or `auto` to detect from the prompt.
+    /// A 2-letter code, a 3-letter code, a locale, `auto`, or a language id. A numeric string is a code. The response language is the 3-letter code.
     /// </summary>
     [JsonPropertyName("language")]
-    public string? Language { get; set; }
+    public OneOf<string, int>? Language { get; set; }
 
     [JsonPropertyName("max_memories")]
     public int? MaxMemories { get; set; }
@@ -46,6 +47,12 @@ public record ChatCompletionRequestMetadata : IJsonOnDeserialized
 
     [JsonPropertyName("shared_prompt")]
     public int? SharedPrompt { get; set; }
+
+    /// <summary>
+    /// Optional visitor-selected responder. Null and omitted values leave routing unchanged. Any other value is used only when that responder has an active, user-selectable routing rule on this agent. Otherwise the request is rejected with "The supplied metadata.responder_id is invalid."
+    /// </summary>
+    [JsonPropertyName("responder_id")]
+    public int? ResponderId { get; set; }
 
     [JsonPropertyName("translation")]
     public string? Translation { get; set; }

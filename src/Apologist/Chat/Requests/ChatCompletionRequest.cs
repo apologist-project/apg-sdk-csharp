@@ -50,6 +50,12 @@ public record ChatCompletionRequest
     public int? MaxTokens { get; set; }
 
     /// <summary>
+    /// Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
+    /// </summary>
+    [JsonPropertyName("num_sources")]
+    public int? NumSources { get; set; }
+
+    /// <summary>
     /// Chat messages in OpenAI format. Required when `prompt` is omitted.
     /// </summary>
     [JsonPropertyName("messages")]

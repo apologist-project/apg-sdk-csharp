@@ -10,11 +10,19 @@ namespace Apologist;
 [Serializable]
 public readonly record struct BenchmarkRunRequestReasoningEffort : IStringEnum
 {
+    public static readonly BenchmarkRunRequestReasoningEffort None = new(Values.None);
+
+    public static readonly BenchmarkRunRequestReasoningEffort Minimal = new(Values.Minimal);
+
     public static readonly BenchmarkRunRequestReasoningEffort Low = new(Values.Low);
 
     public static readonly BenchmarkRunRequestReasoningEffort Medium = new(Values.Medium);
 
     public static readonly BenchmarkRunRequestReasoningEffort High = new(Values.High);
+
+    public static readonly BenchmarkRunRequestReasoningEffort Xhigh = new(Values.Xhigh);
+
+    public static readonly BenchmarkRunRequestReasoningEffort Max = new(Values.Max);
 
     public BenchmarkRunRequestReasoningEffort(string value)
     {
@@ -113,10 +121,18 @@ public readonly record struct BenchmarkRunRequestReasoningEffort : IStringEnum
     [Serializable]
     public static class Values
     {
+        public const string None = "none";
+
+        public const string Minimal = "minimal";
+
         public const string Low = "low";
 
         public const string Medium = "medium";
 
         public const string High = "high";
+
+        public const string Xhigh = "xhigh";
+
+        public const string Max = "max";
     }
 }

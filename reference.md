@@ -1999,6 +1999,124 @@ await client.Channels.ReceiveChatwootWebhookAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Channels.<a href="/src/Apologist/Channels/ChannelsClient.cs">GetManychatChannelStatusAsync</a>(GetManychatChannelStatusRequest { ... }) -> WithRawResponseTask&lt;GetManychatChannelStatusResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Channels.GetManychatChannelStatusAsync(
+    new GetManychatChannelStatusRequest { Id = "id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetManychatChannelStatusRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Channels.<a href="/src/Apologist/Channels/ChannelsClient.cs">ReceiveManychatWebhookAsync</a>(ManychatWebhookPayload { ... }) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Channels.ReceiveManychatWebhookAsync(
+    new ManychatWebhookPayload
+    {
+        ChannelId = "91",
+        ManychatWebhookSecret = "manychat-webhook-secret",
+        SubscriberId = 123456789,
+        LastInputText = "Hello from Manychat",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ManychatWebhookPayload` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Channels.<a href="/src/Apologist/Channels/ChannelsClient.cs">GetDiscordChannelStatusAsync</a>(GetDiscordChannelStatusRequest { ... }) -> WithRawResponseTask&lt;GetDiscordChannelStatusResponse&gt;</code></summary>
 <dl>
 <dd>

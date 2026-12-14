@@ -5,7 +5,7 @@ Configure additional MSBuild properties for your project in this file:
 -->
 <Project>
   <PropertyGroup>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Authors>Apologist</Authors>
     <Company>Apologist</Company>
     <Description>Official .NET client for the Apologist Agent API.</Description>
@@ -14,4 +14,13 @@ Configure additional MSBuild properties for your project in this file:
     <RepositoryUrl>https://github.com/apologist-project/apg-sdk-csharp</RepositoryUrl>
     <PackageTags>apologist;api;sdk</PackageTags>
   </PropertyGroup>
+
+  <!--
+    The Agent tag and the root client are both generated as partial IAgentClient
+    in namespace Apologist, so the compiler merges them and the project does not
+    build. Fern overwrites those files on regeneration; split them again first.
+  -->
+  <Target Name="DisambiguateAgentClientInterface" BeforeTargets="CoreCompile">
+    <Exec Command="python3 &quot;$(MSBuildThisFileDirectory)..\..\scripts\disambiguate-agent-client.py&quot;" />
+  </Target>
 </Project>

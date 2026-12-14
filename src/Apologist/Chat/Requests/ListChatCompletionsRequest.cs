@@ -45,6 +45,9 @@ public record ListChatCompletionsRequest
     [JsonIgnore]
     public string? Favorited { get; set; }
 
+    /// <summary>
+    /// A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
+    /// </summary>
     [JsonIgnore]
     public string? Language { get; set; }
 
