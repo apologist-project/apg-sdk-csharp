@@ -68,7 +68,7 @@ public partial class AgentClient : IAgentClient
 
     public IBenchmarksClient Benchmarks { get; }
 
-    public IAgentClient Agent { get; }
+    public IAgentOperationsClient Agent { get; }
 
     public IConversationsClient Conversations { get; }
 
