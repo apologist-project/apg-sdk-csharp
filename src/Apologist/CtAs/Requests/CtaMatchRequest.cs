@@ -1,5 +1,6 @@
 using Apologist.Core;
 using global::System.Text.Json.Serialization;
+using OneOf;
 
 namespace Apologist;
 
@@ -16,10 +17,10 @@ public record CtaMatchRequest
     public string? Device { get; set; }
 
     /// <summary>
-    /// ISO language code, or `auto` to detect from the prompt.
+    /// Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
     /// </summary>
     [JsonPropertyName("language")]
-    public string? Language { get; set; }
+    public OneOf<string, int>? Language { get; set; }
 
     [JsonPropertyName("limit")]
     public int? Limit { get; set; }

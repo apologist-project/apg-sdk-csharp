@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.72.1",
+  "cliVersion": "5.249.0",
   "generatorName": "fernapi/fern-csharp-sdk",
   "generatorVersion": "2.79.4",
   "generatorConfig": {
@@ -7,9 +7,9 @@
     "package-id": "apologist",
     "namespace": "Apologist"
   },
-  "originGitCommit": "aa8fb4b4d05d7116588d03dfe64ebe361e8ba59b",
+  "originGitCommit": "dfc5a0f80e1dfd423fe9129d1a0ea0a4a6278b74",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "1.1.3"
+  "sdkVersion": "1.1.4"
 }
